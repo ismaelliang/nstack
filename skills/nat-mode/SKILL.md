@@ -29,7 +29,7 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's abso
 
 ## 现状技能
 
-- 项目大目标、当前在做什么、最近做了什么、接下来要做什么 → [project-status](../project-status/SKILL.md)
+- 项目大目标、最近做了什么、当前在做什么、接下来要做什么 → [project-status](../project-status/SKILL.md)
 - 任务本身在干什么、角色、现状 → [task-status](../task-status/SKILL.md)
 - 本地目录、未提交内容 → [worktree-status](../worktree-status/SKILL.md)
 - 本地和 remote 分支、提交在做什么 → [branch-status](../branch-status/SKILL.md)

@@ -1,15 +1,17 @@
 ---
 name: project-status
-description: Write a human markdown brief for the current project: its goal, what is happening now, what happened recently, and what comes next. Use when reporting project status or when the main task-graph page needs an updated MarkBrief.
+description: Write a human markdown brief for the current project: its goal, what happened recently, what is happening now, and what comes next. Use when reporting project status or when the main task-graph page needs an updated MarkBrief.
 ---
 
 # Project status
 
 把当前项目的现状写成给人看的 markdown。人看主页面上的 MarkBrief。
 
-这份简报回答四件事：项目的大目标是什么，当前在做什么，最近做了什么，接下来要做什么。
+这份简报回答四件事：项目的大目标是什么，最近做了什么，当前在做什么，接下来要做什么。
 
-任务、worktree、branch、PR 的细节分别写进对应简报。项目简报只引用它们，不展开文件清单和代码 diff。
+这是最上层给人审方向的简报。从项目目标、需求和设计来写。commit、branch、PR、worktree 是底层硬事实，用来核对现场，写进任务或维度简报。项目简报里不出现 hash、分支名、PR 编号、未提交文件数。
+
+MarkBrief 是为了降低理解成本。语言要简单，字数要少。一眼能看完。
 
 ## Collect
 
@@ -21,11 +23,11 @@ description: Write a human markdown brief for the current project: its goal, wha
 
 再读：
 
-- `/home/lyc/nstack/data/project.md`：大目标
-- 当前任务的任务 / Worktree / Branch / PR 简报
-- 最近提交、已开或已合并的 PR、worktree 是否还有未提交改动
+- 该项目的目标文件：`CHARTER.md`，或 `/home/lyc/nstack/data/project.md`
+- 当前任务的任务简报，用来理解正在推进哪条需求
+- 最近做成了哪些能力，原型停在哪一层设计
 
-记下：仓库名、当前分支、HEAD、未提交数量、最近提交各自做了什么、PR 开闭和合并、人现在要确认什么。
+硬事实只用来判断：目标有没有推进、当前停在原型还是规格、最近做成了什么、设计上还缺什么。不要把核对用的编号抄进简报。
 
 ## Write
 
@@ -41,28 +43,31 @@ markmap:
 
 # 项目现状
 
-- 一句话：这个项目现在停在哪
+- 一句话：现在停在哪
 
 ## 大目标
-- 这个项目要做成什么
-- 人用什么面板管理任务
-- 硬、软、人三层分别看什么
-
-## 当前在做什么
-- 当前分支和任务
-- 还停在哪个阶段
-- 未提交工作属于哪一类
+- 要做成什么
+- 人怎么用
 
 ## 最近做了什么
-- 最近几次提交各自完成了什么
-- 最近合并或还开着的 PR
+- 刚做成的一两件事
+
+## 当前在做什么
+- 现在推进什么
+- 还在等什么
 
 ## 接下来要做什么
-- 人现在要看什么、确认什么
-- 确认之后下一步是什么
+- 下一步先定什么
+- 定完再做什么
 ```
 
-MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项。
+写法：
+
+- 每节最多 3 条
+- 每条一句短话，尽量不超过 16 个字
+- 用日常说法，少用术语
+- 最近和当前不要重复同一件事
+- MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项。
 
 写完后盖上当前事实指纹：
 
@@ -74,6 +79,9 @@ MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项�
 
 ## Do not
 
+- 不要写 commit hash、branch 名、PR 编号、未提交文件数
+- 不要把「去看某个 worktree、某个 branch、某个 PR」写成下一步。人审阅项目时要看的是目标和设计上还缺什么
 - 不要把文件列表、diff、代码贴进项目简报
-- 不要用某一个任务的细节代替整个项目的目标和进度
+- 不要用某一个任务的仓库细节代替整个项目的目标和进度
 - 不要把未确认的原型写成已经进入规格或可合并
+- 不要写长句、套话，或把同一件事换几种说法再写一遍
