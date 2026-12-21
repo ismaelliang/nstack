@@ -1,0 +1,83 @@
+{
+  "taskId": "branch-proto/companion-link",
+  "state": "Absent",
+  "red": true,
+  "green": false,
+  "assets": [],
+  "testdata": {
+    "kind": "test-as-data",
+    "runner": "nat-mode/testdata/runner",
+    "live": {
+      "repo": "/home/lyc/orca-plugin/agent-git-ownership",
+      "worktrees": [
+        {
+          "taskId": "main",
+          "path": "/home/lyc/orca-plugin/agent-git-ownership",
+          "branch": "master",
+          "head": "01eb2a0141470c58e913eff041e1f906dcbbd4a8",
+          "dirty": 0
+        },
+        {
+          "taskId": "branch-proto/companion-link",
+          "path": "/home/lyc/orca-plugin/agent-git-ownership-wt/companion-link",
+          "branch": "proto/companion-link",
+          "head": "3f4ec617b974d3f71e53b0231ad7728e7bf8d658",
+          "dirty": 0
+        },
+        {
+          "taskId": "branch-proto/review-workbench",
+          "path": "/home/lyc/orca-plugin/agent-git-ownership-wt/review-workbench",
+          "branch": "proto/review-workbench",
+          "head": "ce46f1c978024d06510fe232e889d9b3e25bbbe0",
+          "dirty": 0
+        },
+        {
+          "taskId": "branch-proto/sidebar-panels",
+          "path": "/home/lyc/orca-plugin/agent-git-ownership-wt/sidebar-panels",
+          "branch": "proto/sidebar-panels",
+          "head": "2ac475e01f7af769688679d31b51a28f4698d42f",
+          "dirty": 0
+        },
+        {
+          "taskId": "branch-proto/two-scenarios",
+          "path": "/home/lyc/orca-plugin/agent-git-ownership-wt/two-scenarios",
+          "branch": "proto/two-scenarios",
+          "head": "a8a0029f5e9e5ddbedceccf11a19f3003cc14fcc",
+          "dirty": 0
+        },
+        {
+          "taskId": "branch-Yuchen/gannet",
+          "path": "/home/lyc/orca/workspaces/agent-git-ownership/gannet",
+          "branch": "Yuchen/gannet",
+          "head": "01eb2a0141470c58e913eff041e1f906dcbbd4a8",
+          "dirty": 0
+        },
+        {
+          "taskId": "branch-Yuchen/plaice",
+          "path": "/home/lyc/orca/workspaces/agent-git-ownership/plaice",
+          "branch": "Yuchen/plaice",
+          "head": "01eb2a0141470c58e913eff041e1f906dcbbd4a8",
+          "dirty": 0
+        }
+      ]
+    },
+    "cases": [
+      {
+        "id": "agent-git-ownership-worktrees",
+        "fixture": "agent-git-ownership-worktrees",
+        "provenance": {
+          "source": "git worktree list --porcelain",
+          "repo": "/home/lyc/orca-plugin/agent-git-ownership",
+          "recordedAt": "2026-12-20",
+          "note": "原型任务的四个本地 worktree，作为 test-as-data 的第一份 fixture"
+        },
+        "ok": true,
+        "failures": []
+      }
+    ],
+    "ok": true,
+    "passed": 1,
+    "failed": 0
+  },
+  "reason": "任务 worktree 里还没有 verification / testdata / verify-* 资产，视为先红"
+}

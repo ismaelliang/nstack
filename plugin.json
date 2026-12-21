@@ -1,0 +1,11 @@
+{
+  "name": "nstack",
+  "version": "0.1.0",
+  "description": "nat-mode human-agent task lifecycle kit: hard facts first, markdown status briefs, MarkBrief for humans.",
+  "keywords": [
+    "nstack",
+    "nat-mode",
+    "lifecycle",
+    "markbrief"
+  ]
+}

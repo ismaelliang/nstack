@@ -1,0 +1,15 @@
+{
+  "id": "agent-git-ownership-worktrees",
+  "provenance": {
+    "source": "git worktree list --porcelain",
+    "repo": "/home/lyc/orca-plugin/agent-git-ownership",
+    "recordedAt": "2026-12-20",
+    "note": "原型任务的四个本地 worktree，作为 test-as-data 的第一份 fixture"
+  },
+  "recordedBranches": [
+    "proto/companion-link",
+    "proto/review-workbench",
+    "proto/sidebar-panels",
+    "proto/two-scenarios"
+  ]
+}

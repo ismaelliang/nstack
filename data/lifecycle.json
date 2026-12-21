@@ -1,0 +1,85 @@
+{
+  "tasks": {
+    "branch-proto/sidebar-panels": {
+      "phase": "SpecDraft",
+      "specApproved": false,
+      "verify": "Absent",
+      "evidence": "None",
+      "redObserved": false,
+      "history": [
+        {
+          "at": "2026-12-20T03:19:41.021Z",
+          "action": "confirm-direction",
+          "actor": "human",
+          "from": "Prototyping",
+          "to": "SpecDraft"
+        }
+      ]
+    },
+    "branch-proto/companion-link": {
+      "phase": "VerifyRun",
+      "specApproved": true,
+      "verify": "Red",
+      "evidence": "Stale",
+      "redObserved": true,
+      "history": [
+        {
+          "at": "2026-12-20T03:47:39.531Z",
+          "action": "confirm-direction",
+          "actor": "human",
+          "from": "Prototyping",
+          "to": "SpecDraft",
+          "tla": "HumanAdoptDirection"
+        },
+        {
+          "at": "2026-12-20T03:47:39.631Z",
+          "action": "submit-spec",
+          "actor": "lead",
+          "from": "SpecDraft",
+          "to": "SpecReview",
+          "tla": "LeadSubmitSpec"
+        },
+        {
+          "at": "2026-12-20T03:47:39.724Z",
+          "action": "request-spec-changes",
+          "actor": "human",
+          "from": "SpecReview",
+          "to": "SpecDraft",
+          "tla": "HumanRequestSpecChanges"
+        },
+        {
+          "at": "2026-12-20T03:47:39.818Z",
+          "action": "submit-spec",
+          "actor": "lead",
+          "from": "SpecDraft",
+          "to": "SpecReview",
+          "tla": "LeadSubmitSpec"
+        },
+        {
+          "at": "2026-12-20T03:47:39.908Z",
+          "action": "approve-spec",
+          "actor": "human",
+          "from": "SpecReview",
+          "to": "VerifyFirst",
+          "tla": "HumanApproveSpec"
+        },
+        {
+          "at": "2026-12-20T03:47:40.034Z",
+          "action": "observe-red",
+          "actor": "verifier",
+          "from": "VerifyFirst",
+          "to": "Implementing",
+          "tla": "VerifierWriteRedChecks"
+        },
+        {
+          "at": "2026-12-20T03:47:40.135Z",
+          "action": "submit-impl",
+          "actor": "dev",
+          "from": "Implementing",
+          "to": "VerifyRun",
+          "tla": "DevSubmitForVerify"
+        }
+      ]
+    }
+  }
+}

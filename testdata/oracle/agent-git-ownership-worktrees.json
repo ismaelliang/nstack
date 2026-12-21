@@ -1,0 +1,18 @@
+{
+  "id": "agent-git-ownership-worktrees",
+  "expect": {
+    "minWorktrees": 5,
+    "requiredBranches": [
+      "proto/companion-link",
+      "proto/review-workbench",
+      "proto/sidebar-panels",
+      "proto/two-scenarios"
+    ],
+    "requiredTasks": [
+      "branch-proto/companion-link",
+      "branch-proto/review-workbench",
+      "branch-proto/sidebar-panels",
+      "branch-proto/two-scenarios"
+    ]
+  }
+}

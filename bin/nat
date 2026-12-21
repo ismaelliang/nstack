@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+NODE="${NAT_NODE:-/home/lyc/.nvm/versions/node/v22.24.0/bin/node}"
+exec "$NODE" "$ROOT/bin/nat.mjs" "$@"

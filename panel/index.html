@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nat-mode 生命周期</title>
+    <link rel="stylesheet" href="/host/theme.css" />
+    <link rel="stylesheet" href="/host/dock.css" />
+    <link rel="stylesheet" href="/nat-mode/panel/styles.css" />
+    <script>
+      window.__TASK_WINDOW_SURFACE__ = 'lifecycle'
+    </script>
+    <script src="/host/live-bridge.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="kicker">nat-mode · 0 到 1</p>
+        <h1>任务生命周期</h1>
+        <p class="sub">硬层先跑 CLI：git 事实、项目检查、test-as-data、证据新鲜度。Git Brief 面板保持原样。</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" data-act="refresh">刷新</button>
+        <button type="button" data-act="testdata">跑 test-as-data</button>
+        <a class="ghost" href="/?tab=taskgraph">回到任务图</a>
+      </div>
+    </header>
+
+    <section class="rail" id="rail" aria-label="生命周期阶段"></section>
+
+    <main class="layout">
+      <aside class="card" id="task-list">
+        <h2>任务</h2>
+        <div id="tasks"></div>
+      </aside>
+
+      <section class="card grow">
+        <div class="head-row">
+          <div>
+            <h2 id="task-title">选择一个任务</h2>
+            <p class="muted" id="task-meta"></p>
+          </div>
+          <div class="pills" id="pills"></div>
+        </div>
+
+        <div class="gates" id="gates"></div>
+
+        <div class="grid2">
+          <div>
+            <h3>硬层</h3>
+            <div class="actions">
+              <button type="button" data-act="check">跑 check</button>
+              <button type="button" data-act="evidence">看证据</button>
+              <button type="button" data-act="record">记录证据</button>
+            </div>
+            <pre id="hard">尚未运行。</pre>
+          </div>
+          <div>
+            <h3>派工</h3>
+            <div class="actions">
+              <label>角色
+                <select id="role">
+                  <option value="lead">lead</option>
+                  <option value="dev" selected>dev</option>
+                  <option value="verifier">verifier</option>
+                  <option value="reviewer">reviewer</option>
+                  <option value="human">human</option>
+                </select>
+              </label>
+              <label>ADE
+                <select id="ade">
+                  <option value="cursor">Cursor</option>
+                  <option value="orca">Orca</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" id="dry" checked /> 只演练</label>
+              <button type="button" data-act="brief">生成 brief</button>
+              <button type="button" data-act="dispatch">派工</button>
+            </div>
+            <pre id="soft">brief 会出现在这里。</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <p class="foot" id="status-line">加载中…</p>
+    <script src="/nat-mode/panel/app.js"></script>
+  </body>
+</html>

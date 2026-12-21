@@ -1,0 +1,24 @@
+{
+  "runId": "2026-12-20T0347-green-3f4ec61",
+  "kind": "green",
+  "recordedAt": "2026-12-20T03:47:40.264Z",
+  "git": {
+    "repo": "/home/lyc/orca-plugin/agent-git-ownership",
+    "branch": "proto/companion-link",
+    "commit": "3f4ec617b974d3f71e53b0231ad7728e7bf8d658",
+    "dirty": false,
+    "dirtyCount": 0,
+    "dirtyDiffSha256": ""
+  },
+  "commands": [
+    "verify --expect green"
+  ],
+  "artifacts": [
+    {
+      "path": "report.json",
+      "bytes": 2799,
+      "sha256": "6f75669a9fe78a80cba3b4108066df5b0c51283dd23c40deb6d6d22240dbb34e"
+    }
+  ],
+  "retention": "keep"
+}

@@ -1,0 +1,23 @@
+{
+  "runId": "2026-12-20T0319-dispatch-2ac475e",
+  "kind": "dispatch",
+  "recordedAt": "2026-12-20T03:19:40.459Z",
+  "git": {
+    "repo": "/home/lyc/orca-plugin/agent-git-ownership",
+    "branch": "proto/sidebar-panels",
+    "commit": "2ac475e01f7af769688679d31b51a28f4698d42f",
+    "dirty": false,
+    "dirtyCount": 0
+  },
+  "commands": [
+    "dispatch dev cursor"
+  ],
+  "artifacts": [
+    {
+      "path": "report.json",
+      "bytes": 1263,
+      "sha256": "706b61257381770e130a7906dc448857daccef8a10165ceb76eed96ffaf2db51"
+    }
+  ],
+  "retention": "keep"
+}

@@ -1,0 +1,8 @@
+at	task	phase	action	actor	reason	evidence	result
+2026-12-20T03:47:39.532Z	branch-proto/companion-link	SpecDraft	confirm-direction	human	prototype direction ok		Prototyping -> SpecDraft
+2026-12-20T03:47:39.632Z	branch-proto/companion-link	SpecReview	submit-spec	lead	LeadSubmitSpec		SpecDraft -> SpecReview
+2026-12-20T03:47:39.725Z	branch-proto/companion-link	SpecDraft	request-spec-changes	human	HumanRequestSpecChanges		SpecReview -> SpecDraft
+2026-12-20T03:47:39.819Z	branch-proto/companion-link	SpecReview	submit-spec	lead	LeadSubmitSpec		SpecDraft -> SpecReview
+2026-12-20T03:47:39.908Z	branch-proto/companion-link	VerifyFirst	approve-spec	human	HumanApproveSpec		SpecReview -> VerifyFirst
+2026-12-20T03:47:40.034Z	branch-proto/companion-link	Implementing	observe-red	verifier	VerifierWriteRedChecks	2026-12-20T0347-red-3f4ec61	VerifyFirst -> Implementing
+2026-12-20T03:47:40.136Z	branch-proto/companion-link	VerifyRun	submit-impl	dev	DevSubmitForVerify	2026-12-20T0347-red-3f4ec61	Implementing -> VerifyRun
