@@ -40,6 +40,12 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's abso
 
 项目简报用 `nat project-freshness --repo <repo> --json` 核对指纹，任务简报用 `nat brief-freshness --task <id> --repo <worktree> --json`。写完项目简报后用 `nat project-stamp --repo <repo>` 盖上当前指纹。写完任务简报后用 `nat brief-stamp --task <id> --repo <worktree>`。当前稿留在本地并覆盖。决策点用 `nat brief-snapshot --task <id> --reason <why>` 留一份本地快照。解释某次 commit 或 PR 的已发布简报才进 git。
 
+## 角色技能
+
+- 针对当前原型 / 功能设计任务，从反方质疑产品和技术架构 → [criticizer](../criticizer/SKILL.md)
+- 针对已提交 PR，审目标分支、合入影响、数据风险、可回退性和项目目标价值 → [reviewer](../reviewer/SKILL.md)
+
+
 ## 路由
 
 先匹配任务，再打开 `playbooks/<name>.md`。
@@ -57,6 +63,8 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's abso
 11. 隔了一段时间回来看旧任务 → [session-pickup](playbooks/session-pickup.md)
 12. PR 要让审核者在本地拉下来看材料和 MarkBrief → [pr-packet](playbooks/pr-packet.md)
 13. PR 已开、要跟审核和合并状态 → [babysit](playbooks/babysit.md)
+14. 当前原型 / 功能设计要确认方向、要从反方质疑 → [criticize](playbooks/criticize.md)
+15. PR 已提交、要审合并风险、数据影响、可回退性和项目目标价值 → [review-pr](playbooks/review-pr.md)
 
 ## 每次先跑
 
@@ -73,7 +81,8 @@ nat overview
 - lead：规格、拆任务、派工
 - dev：只在已批准规格 + 已观察红之后改代码
 - verifier：先红后绿，取证绑定 commit
-- reviewer：看证据是否新鲜，不看过期截图
+- criticizer：针对当前原型 / 功能设计任务，从反方发散质疑产品和技术架构
+- reviewer：针对已提交 PR，审目标分支、合入影响、数据风险、可回退性和项目目标价值
 - human：确认原型方向、批准规格、合并
 
 派工：`nat dispatch --role verifier --task <id> --ade cursor --dry-run`

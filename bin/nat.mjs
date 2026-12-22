@@ -26,7 +26,7 @@ const HELP = `nat — nat-mode 硬层 CLI（给 agent 用）
   nat check [--repo PATH] [--task ID] [--json]
   nat evidence [--repo PATH] [--task ID] [--json]
   nat evidence record --task ID [--kind run]
-  nat brief --role lead|dev|verifier|reviewer|human --task ID [--json]
+  nat brief --role lead|dev|verifier|criticizer|reviewer|human --task ID [--json]
   nat lifecycle [--repo PATH] [--json]
   nat gate --task ID --action ACTION [--role ROLE] [--reason TEXT]
   nat dispatch --role ROLE --task ID [--ade orca|cursor] [--dry-run] [--json]
