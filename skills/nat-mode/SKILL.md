@@ -13,27 +13,28 @@ nstack 的入口。形式对齐 pstack 的 poteto-mode：本文件是伞技能�
 
 硬层先于判断：`nat status` / `check` / `evidence` / `lifecycle` / `dim-facts` / `project-facts` 给出 git 事实、项目检查、test-as-data、证据新鲜度和简报指纹。软层只负责路由、派工、写规格和写给人看的 markdown。
 
-CLI：`/home/lyc/nstack/bin/nat`
+CLI：`nat`
 
 Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's absolute path in every worker prompt.
 
 ## 硬规则
 
 - 身份键是 `(repo, taskId)`。禁止用另一个仓库、主检出或同号 PR 静默顶替。
+- 不写死，即使是原型也不写死。数据、标题、路径、端口、状态都来自真实来源；原型要按真实流程走通。见 [principle-no-hardcoding](../principle-no-hardcoding/SKILL.md)。
 - 打开主页面或详情只读上一份 markdown。指纹对不上就标过期。打开时不重新生成。
 - 人要强行重写时走 [brief-refresh](playbooks/brief-refresh.md)。
-- 给人汇报现状时，先跑对应 skill，把结果写成 markdown，再用 MarkBrief 展示。简报里不写文件清单和代码 diff。
+- 给人汇报现状时，先跑对应 skill，把结果写成 markdown，再用 MarkBrief 展示。硬事实由面板展示，简报里不写文件清单、代码 diff、未提交文件数、提交数、worktree 路径、分支名、PR 状态、hash 这些面板已有的事实。
 - 已有的 Git Brief「准备 PR / PR 审核」面板继续用，这里不重写。
 
-底层是硬的：文件里的代码、linter、验证截图视频、test runner 和 data、commit、branch、PR。上一层是软的：agent 提取的 markdown 现状总结。最上层是人要看的抽象任务：它在干什么、在项目里是什么角色、现状如何。
+底层是硬的：文件里的代码、linter、验证截图视频、test runner 和 data、commit、branch、PR，由面板和硬层 CLI 展示。上一层是软的：agent 提取的 markdown 现状总结，写要做什么、代码意图、项目角色、产品和技术框架。最上层是人要看的抽象任务：它在干什么、在整个项目里是什么角色、技术框架是什么、还要裁决什么。
 
 ## 现状技能
 
-- 项目大目标、最近做了什么、当前在做什么、接下来要做什么 → [project-status](../project-status/SKILL.md)
-- 任务本身在干什么、角色、现状 → [task-status](../task-status/SKILL.md)
-- 本地目录、未提交内容 → [worktree-status](../worktree-status/SKILL.md)
-- 本地和 remote 分支、提交在做什么 → [branch-status](../branch-status/SKILL.md)
-- PR 状态、提交者材料、agent 审核、人审 → [pr-status](../pr-status/SKILL.md)
+- 项目大目标、产品与技术框架、各部分角色、接下来要定什么 → [project-status](../project-status/SKILL.md)
+- 任务要做什么、代码意图、项目角色、待裁决 → [task-status](../task-status/SKILL.md)
+- 本地改动在做什么、和任务的关系 → [worktree-status](../worktree-status/SKILL.md)
+- 提交在做什么、和主线的推进关系 → [branch-status](../branch-status/SKILL.md)
+- PR 要解决什么、验证、审核反馈和分歧 → [pr-status](../pr-status/SKILL.md)
 
 事实收集用 `nat project-facts --repo <repo> --json` 和 `nat dim-facts --dim worktree|branch|pr --repo <worktree> --json`。主页面展示项目 MarkBrief。任务详情默认展示任务 MarkBrief。
 
@@ -60,9 +61,9 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's abso
 ## 每次先跑
 
 ```bash
-/home/lyc/nstack/bin/nat status --json
-/home/lyc/nstack/bin/nat lifecycle --json
-/home/lyc/nstack/bin/nat overview
+nat status --json
+nat lifecycle --json
+nat overview
 ```
 
 针对一个任务再跑 `check`、`guard`、`verify`、`evidence`、`brief --role ...`。

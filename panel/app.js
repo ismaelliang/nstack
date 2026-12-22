@@ -4,8 +4,20 @@ const state = {
   selected: new URLSearchParams(location.search).get('task') || '',
 }
 
+function repoId() {
+  return (window.__TASK_WINDOW_PROJECT__ && window.__TASK_WINDOW_PROJECT__.id)
+    || new URLSearchParams(location.search).get('repo')
+    || ''
+}
+
+function withRepo(path) {
+  const id = repoId()
+  if (!id) return path
+  return path + (path.includes('?') ? '&' : '?') + 'repo=' + encodeURIComponent(id)
+}
+
 async function api(path, body) {
-  const res = await fetch(path, body ? {
+  const res = await fetch(withRepo(path), body ? {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
@@ -161,6 +173,9 @@ document.addEventListener('click', (ev) => {
     })
   }
 })
+
+const backLink = document.querySelector('.top-actions a.ghost')
+if (backLink) backLink.href = withRepo('/?tab=taskgraph')
 
 refresh().catch((err) => {
   $('status-line').textContent = String(err.message || err)

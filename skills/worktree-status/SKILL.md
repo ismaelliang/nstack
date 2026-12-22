@@ -1,11 +1,13 @@
 ---
 name: worktree-status
-description: Collect the live local worktree directory status and write a human markdown brief for MarkBrief. Use when reporting worktree status, uncommitted work, local path, or when the task drawer Worktree tab needs an updated brief.
+description: Collect the live local worktree directory status and write a human markdown brief for MarkBrief: what the uncommitted work is trying to do and what it means. Use when reporting worktree status, uncommitted work, or when the task drawer Worktree tab needs an updated brief.
 ---
 
 # Worktree status
 
-把当前任务 worktree 的本地目录现状写成给人看的 markdown。人看 MarkBrief，不看文件列表和代码 diff。
+把当前任务 worktree 的本地现状写成给人看的 markdown。人看 MarkBrief，不看文件列表和代码 diff。
+
+面板已经展示路径、分支、未提交文件数等硬事实。简报写 agent 从这些改动里提取出的软事实：这批未提交改动想做什么、做到哪一步、和任务是什么关系、会不会让证据过期。
 
 ## Collect
 
@@ -20,10 +22,10 @@ git -C <worktree> status --porcelain -uall
 需要结构化事实时：
 
 ```bash
-/home/lyc/nstack/bin/nat dim-facts --dim worktree --repo <worktree> --json
+nat dim-facts --dim worktree --repo <worktree> --json
 ```
 
-记下：路径、当前分支、修改/新增/删除/未跟踪各有多少、这些改动属于哪一类工作。窗口是否打开如果已知，一并写上。
+读完改动内容，归纳这批改动在做什么、是完整一段还是半成品、属于任务的哪一部分。硬事实只用来核对现场，不在简报里重复数字和路径。
 
 ## Write
 
@@ -41,20 +43,19 @@ markmap:
 
 # Worktree 现状
 
-- 一句话：这个目录现在能不能代表任务现场
+- 一句话：这批本地改动代表任务推进到哪
 
-## 目录
-- 路径
-- 当前分支
-- 对应窗口开没开
+## 这批改动在做什么
+- 按工作内容归纳意图，不逐条罗列文件
+- 哪些是完整一段，哪些还是半成品
 
-## 未提交
-- 修改、未跟踪各多少
-- 按工作内容归纳，不逐条罗列文件
+## 和任务的关系
+- 对应任务里的哪部分目标
+- 和任务主线是否一致
 
 ## 对人意味着什么
 - 证据是否可能过期
-- 下一步该看什么
+- 下一步该确认什么
 ```
 
 MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项，不要只写成段落。
@@ -62,13 +63,16 @@ MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项�
 写完后盖上当前事实指纹：
 
 ```bash
-/home/lyc/nstack/bin/nat brief-stamp --task <taskId> --dim worktree --repo <worktree>
+nat brief-stamp --task <taskId> --dim worktree --repo <worktree>
 ```
 
 打开详情只读这份旧稿。指纹对不上就标过期，不要在打开时重写。
 
 ## Do not
 
+- 不要在简报里重复面板上的路径、分支名、修改/未跟踪数量
 - 不要把完整文件列表、diff、代码贴进简报
 - 不要把验证截图文件名当成现状汇报
 - 不要改 Git Brief 面板源码
+- 不要写空泛套话或写死模板，内容必须来自当前 worktree 的真实改动和代码
+- 每节最多 3 条，每条一句短话

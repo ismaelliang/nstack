@@ -13,6 +13,7 @@
 ## 技能
 
 - `nat-mode`：生命周期入口
+- `principle-no-hardcoding`：原型也不写死，按真实来源和真实流程走通
 - `project-status` / `task-status` / `worktree-status` / `branch-status` / `pr-status`：现状简报
 
 ## CLI

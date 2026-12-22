@@ -35,7 +35,7 @@ markmap:
   - nstack 还没有对等的 setup 技能
 - 原则库
   - pstack 有二十多个 `principle-*` 叶子技能
-  - nstack 的硬规则写在入口和 playbook 里
+  - nstack 的硬规则写在入口和 playbook 里，另有一条自己的 `principle-no-hardcoding`
 
 ## Skills
 - nat-mode 对照 poteto-mode

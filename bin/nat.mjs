@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 import { DEFAULT_REPO, listWorktrees, taskIdFor } from '../lib/git.mjs'
+import { HOST_REPO } from '../lib/paths.mjs'
 import { runStatus } from '../lib/status.mjs'
 import { runCheck } from '../lib/check.mjs'
 import { evidenceStatus, recordEvidence } from '../lib/evidence.mjs'
@@ -91,7 +92,7 @@ async function main() {
     allowPositionals: true,
   })
   const repo = values.repo || process.env.NAT_REPO || DEFAULT_REPO
-  const projectRepo = values.repo || process.env.NAT_PROJECT_REPO || '/home/lyc/orca-plugin'
+  const projectRepo = values.repo || process.env.NAT_PROJECT_REPO || HOST_REPO
   const json = Boolean(values.json)
 
   if (cmd === 'status') {
@@ -100,7 +101,7 @@ async function main() {
     return
   }
   if (cmd === 'check') {
-    const data = runCheck(repo, values.task || 'branch-proto/sidebar-panels')
+    const data = runCheck(repo, values.task)
     print(data, json || true)
     if (!data.ok) process.exitCode = 2
     return
