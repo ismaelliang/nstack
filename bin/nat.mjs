@@ -12,7 +12,7 @@ import { runGuard } from '../lib/guard.mjs'
 import { inspectVerification, runVerify } from '../lib/verify.mjs'
 import { runOverview } from '../lib/overview.mjs'
 import { appendDecision, readDecisions } from '../lib/decisions.mjs'
-import { runDimFacts } from '../lib/dim-facts.mjs'
+import { collectFacts } from '../lib/facts.mjs'
 import { briefFreshness, snapshotBriefs, stampAll, stampBrief } from '../lib/brief-freshness.mjs'
 import { refreshStaleBriefs } from '../lib/brief-refresh.mjs'
 import { runProjectFacts } from '../lib/project-facts.mjs'
@@ -95,7 +95,7 @@ async function main() {
   const json = Boolean(values.json)
 
   if (cmd === 'status') {
-    const data = runStatus(repo, values.task)
+    const data = await runStatus(repo, values.task)
     print(json ? data : humanStatus(data), json)
     return
   }
@@ -118,7 +118,7 @@ async function main() {
   }
   if (cmd === 'brief') {
     if (!values.task) throw new Error('brief 需要 --task')
-    const data = runBrief(repo, values.task, values.role || 'dev')
+    const data = await runBrief(repo, values.task, values.role || 'dev')
     print(json ? data : data.markdown, json)
     return
   }
@@ -128,12 +128,12 @@ async function main() {
   }
   if (cmd === 'gate') {
     if (!values.task || !values.action) throw new Error('gate 需要 --task 和 --action')
-    print(applyGate(repo, values.task, values.action, values.role || 'human', values.reason || ''), json || true)
+    print(await applyGate(repo, values.task, values.action, values.role || 'human', values.reason || ''), json || true)
     return
   }
   if (cmd === 'dispatch') {
     if (!values.task) throw new Error('dispatch 需要 --task')
-    print(runDispatch(repo, values.task, values.role || 'dev', values.ade || 'cursor', Boolean(values['dry-run'])), json || true)
+    print(await runDispatch(repo, values.task, values.role || 'dev', values.ade || 'cursor', Boolean(values['dry-run'])), json || true)
     return
   }
   if (cmd === 'testdata') {
@@ -167,7 +167,9 @@ async function main() {
   }
   if (cmd === 'dim-facts') {
     if (!values.dim) throw new Error('dim-facts 需要 --dim worktree|branch|pr')
-    print(await runDimFacts(repo, values.dim), json || true)
+    const facts = await collectFacts(repo)
+    const payload = { ok: true, dim: values.dim, [values.dim]: facts[values.dim] || null }
+    print(payload, json || true)
     return
   }
   if (cmd === 'brief-freshness') {
