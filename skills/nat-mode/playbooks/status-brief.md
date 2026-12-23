@@ -5,7 +5,7 @@
 目标：按人正在看的那一层，更新对应现状简报。
 
 1. 先确认身份：仓库路径和 `taskId`。身份键是 `(repo, taskId)`。
-2. 按人要看的层选 skill：
+2. 所有现状简报先遵守共同写法 [brief-writing](../../brief-writing/SKILL.md)：层级、叶节点短语与字数上限；压成短语说不清时由 agent 判断是否用 Excalidraw 叶节点示意图。再按人要看的层选场景 skill：
    - 主页面项目现状 → [project-status](../../project-status/SKILL.md)
    - 任务本身 → [task-status](../../task-status/SKILL.md)
    - 本地目录和未提交内容 → [worktree-status](../../worktree-status/SKILL.md)
@@ -15,7 +15,7 @@
 4. 硬事实只在面板展示：未提交文件数、提交数、worktree 路径和情况、分支名、HEAD、PR 编号和状态、指纹。简报不复述这些。
 5. 简报写软事实：要做什么、为什么做、代码意图、在项目里的角色、产品和技术框架、关键取舍、还没定的问题。
 6. 不写「三层怎么看」这类工具说明，也不写「先看这份简报再看哪几份」这类阅读指引。
-7. 给人看的事实写成列表项。MarkBrief 导图主要显示标题和列表。语言要简单，字数要少。
+7. 叶节点用短语，不写整句或段落；关系比文字更短更清楚时才按 brief-writing 画 1–2 张透明背景叶节点示意图。
 8. 写完盖指纹：`nat project-stamp` 或 `nat brief-stamp`。
 9. 打开页面只读这份稿。不要在打开时重写。
 

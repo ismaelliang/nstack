@@ -7,6 +7,9 @@ description: Collect the live local worktree directory status and write a human 
 
 把当前任务 worktree 的本地现状写成给人看的 markdown。人看 MarkBrief，不看文件列表和代码 diff。
 
+写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
+以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写 worktree 简报自己的内容。
+
 面板已经展示路径、分支、未提交文件数等硬事实。简报写 agent 从这些改动里提取出的软事实：这批未提交改动想做什么、做到哪一步、和任务是什么关系、会不会让证据过期。
 
 ## Collect
@@ -30,6 +33,7 @@ nat dim-facts --dim worktree --repo <worktree> --json
 ## Write
 
 写到 `task-window/briefs/dims/<repo>/<taskId>.worktree.md`。身份键是 `(repo, taskId)`。
+示意图放到同目录的 `assets/` 下，名称为 `assets/<taskId>-<主题>.png`，在简报里用相对路径引用。
 
 用这个结构：
 
@@ -58,7 +62,12 @@ markmap:
 - 下一步该确认什么
 ```
 
-MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项，不要只写成段落。
+worktree 简报的写法：
+
+- 每节最多 3 条，每条只放一个事实，写成短语
+- 按工作内容归纳意图，不逐条罗列文件
+- 分清哪些是完整一段，哪些还是半成品
+- 关系比文字更短、更清楚时，按 [brief-writing](../brief-writing/SKILL.md) 画 1–2 张透明背景叶节点示意图
 
 写完后盖上当前事实指纹：
 
@@ -75,4 +84,3 @@ nat brief-stamp --task <taskId> --dim worktree --repo <worktree>
 - 不要把验证截图文件名当成现状汇报
 - 不要改 Git Brief 面板源码
 - 不要写空泛套话或写死模板，内容必须来自当前 worktree 的真实改动和代码
-- 每节最多 3 条，每条一句短话

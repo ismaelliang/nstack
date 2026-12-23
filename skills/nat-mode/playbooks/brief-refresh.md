@@ -7,7 +7,7 @@
 1. 核对新鲜度：
    - 项目：`nat project-freshness --repo <repo> --json`
    - 任务：`nat brief-freshness --task <id> --repo <worktree> --json`
-2. 过期，或人点了「重新生成」，就按 [status-brief](status-brief.md) 重写对应 markdown：重新提取软事实（意图、角色、框架），不要把面板上的硬事实抄回去。不要用写死的模板文案冒充重写。
+2. 过期，或人点了「重新生成」，就按 [status-brief](status-brief.md) 重写对应 markdown：先遵守 [brief-writing](../../brief-writing/SKILL.md)，再按对应场景 skill 重新提取软事实（意图、角色、框架），不要把面板上的硬事实抄回去。不要用写死的模板文案冒充重写。
 3. 不要只重盖指纹。指纹只能证明简报和当时事实一致，不能证明身份键写对了。
 4. 重写后再次核对新鲜度，必须是 `Fresh`。
 5. 决策点需要留底时：`nat brief-snapshot --task <id> --reason <why>`。

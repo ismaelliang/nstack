@@ -7,6 +7,9 @@ description: Write a human markdown brief for the abstract task itself: what it 
 
 把抽象的「任务」本身写成给人看的 markdown。人看 MarkBrief。
 
+写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
+以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写任务简报自己的内容。
+
 这份简报回答三件事：这个任务要做什么，它在整个项目里是什么角色，实现意图和技术框架是什么。
 
 面板已经展示硬事实：未提交文件数、提交数、worktree 路径和状态、分支、PR 状态、指纹。这些不要写进简报。简报写 agent 从代码、文档、任务和对话里提取出的软事实：要做什么、代码意图、项目角色、产品和技术框架层面的东西。
@@ -26,6 +29,7 @@ nat dim-facts --dim pr --repo <worktree> --json
 ## Write
 
 写到 `task-window/briefs/dims/<repo>/<taskId>.task.md`。身份键是 `(repo, taskId)`。
+示意图放到同目录的 `assets/` 下，名称为 `assets/<taskId>-<主题>.png`，在简报里用相对路径引用。
 
 ```markdown
 ---
@@ -36,6 +40,8 @@ markmap:
 ---
 
 # 任务名
+
+- 一句话：这个任务在做什么
 
 ## 要做什么
 - 这个任务想达成什么
@@ -54,13 +60,13 @@ markmap:
 - 设计上还没定、需要人拍板的问题
 ```
 
-写法：
+任务简报的写法：
 
-- 每节最多 3 条，每条一句短话
+- 每节最多 3 条，每条只放一个事实，写成短语
 - 写意图、角色和框架，不写文件清单、diff、代码片段
 - 任务图上的名字是「未提交的本地改动 · N 个文件」这类自动计数时，从当前改动和文档归纳出具体任务名，不要照抄占位名
 - 不写「三层怎么看」这类工具说明，也不写「先看这份简报再看哪几份」这类阅读指引
-- MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项
+- 关系比文字更短、更清楚时，按 [brief-writing](../brief-writing/SKILL.md) 画 1–2 张透明背景叶节点示意图
 
 写完后盖上当前事实指纹：
 

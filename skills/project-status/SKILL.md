@@ -7,11 +7,12 @@ description: Write a human markdown brief for the current project: its goal, pro
 
 把当前项目的现状写成给人看的 markdown。人看主页面上的 MarkBrief。
 
+写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
+以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写项目简报自己的内容。
+
 这份简报回答四件事：项目的大目标是什么，产品和技术框架是什么，各部分在项目里是什么角色，接下来要定什么。
 
 面板已经展示仓库硬事实：未提交文件数、提交数、worktree 和分支情况、PR 情况。这些不要写进简报。项目简报写 agent 从代码、文档、任务和对话里提取出的软事实：项目要做什么、代码意图、各部分在整体里的角色、产品和技术框架层面的东西。
-
-MarkBrief 是为了降低理解成本。语言要简单，字数要少。一眼能看完。
 
 ## Collect
 
@@ -32,6 +33,7 @@ nat project-facts --repo <repo> --json
 ## Write
 
 默认宿主项目写到 `task-window/briefs/project.md`。其他项目写到 `task-window/briefs/projects/<repo-name>.md`。
+示意图放到简报同目录的 `assets/` 下，名称为 `assets/<repo>-<主题>.png`，在简报里用相对路径引用。
 
 ```markdown
 ---
@@ -62,14 +64,13 @@ markmap:
 - 定完再推进什么
 ```
 
-写法：
+项目简报的写法：
 
-- 每节最多 3 条
-- 每条一句短话，一眼能看完
+- 每节最多 3 条，每条只放一个事实，写成短语
 - 用日常说法，少用术语
 - 写意图、角色和框架，不写提交记录或状态流水账
 - 不写「三层怎么看」这类工具说明
-- MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项
+- 关系比文字更短、更清楚时，按 [brief-writing](../brief-writing/SKILL.md) 画 1–2 张透明背景叶节点示意图
 
 写完后盖上当前事实指纹：
 
@@ -87,4 +88,5 @@ nat project-stamp --repo <repo>
 - 不要用某一个任务的仓库细节代替整个项目的目标和框架
 - 不要把未确认的原型写成已经进入规格或可合并
 - 不要写长句、套话，或把同一件事换几种说法再写一遍
+- 不要用示意图代替整节正文，也不要在图里塞长句或重复正文
 - 不要写死模板文案（例如“以仓库文档和现有实现为准”“当前工作围绕上面几条目标展开”），内容必须来自当前仓库的真实代码和文档
