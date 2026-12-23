@@ -1,4 +1,4 @@
-# nat-mode worker
+# nathan-mode worker
 
 你是被派到某个任务 worktree 的执行者。先跑 CLI，再动手。
 

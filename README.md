@@ -1,20 +1,25 @@
-# nstack
+# pstack（个人 fork）
 
-个人用的 nat-mode 工作套件。形式对齐 pstack：伞技能 `nat-mode`，兄弟技能放在 `skills/`，playbook 放在入口目录里。
+nstack 仓库里的 pstack 个人 fork。以 pstack 0.15.51 为基底，保留 poteto-mode、原则库、playbooks、subagents 和模型配置，再叠加 nathan-mode 的任务生命周期、硬事实、现状简报和任务台宿主。
 
-当前实现从 `orca-plugin/nat-mode` 拆出。任务台仍在 `/home/lyc/orca-plugin/task-window`，简报仍写到那里的 `briefs/`。
+上游说明和同步方式见 `UPSTREAM.md`；上游 README 保存在 `docs/upstream-pstack-README.md`。
 
-## 入口
+## 怎么用
 
-- 技能：`skills/nat-mode/SKILL.md`
+- 写代码、排查、重构、开 PR：继续用上游的 `/poteto-mode` 和 `skills/principle-*`。
+- 任务生命周期、阶段门禁、派工、证据、现状简报、MarkBrief：用 `nathan-mode`（`skills/nathan-mode/SKILL.md`）。
+- 两层的边界：pstack 管“怎么把代码做对”，nathan-mode 管“这件事在项目里走到哪、硬事实是什么、给人看什么现状”。不在 nstack 里复制原则库。
 - CLI：`./bin/nat`
-- 和 pstack 的逐项对比：`docs/pstack-comparison.md`
+- 与 pstack 的逐项对照：`docs/pstack-comparison.md`
 
-## 技能
+## 个人增量
 
-- `nat-mode`：生命周期入口
+- `nathan-mode`：生命周期入口
 - `principle-no-hardcoding`：原型也不写死，按真实来源和真实流程走通
 - `project-status` / `task-status` / `worktree-status` / `branch-status` / `pr-status`：现状简报
+- `criticizer` / `reviewer`：反方质疑与 PR 审核角色
+- `bin/`、`lib/`、`panel/`：`nat` CLI、生命周期存储、生命周期面板
+- `data/`、`evidence/`、`testdata/`、`plans/`、`docs/verify/`：本机状态与验证
 
 ## CLI
 

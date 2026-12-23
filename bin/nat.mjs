@@ -19,7 +19,7 @@ import { refreshStaleBriefs } from '../lib/brief-refresh.mjs'
 import { runProjectFacts } from '../lib/project-facts.mjs'
 import { projectFreshness, refreshProjectBrief, stampProjectBrief } from '../lib/project-brief.mjs'
 
-const HELP = `nat — nat-mode 硬层 CLI（给 agent 用）
+const HELP = `nat — nathan-mode 硬层 CLI（给 agent 用）
 
 用法:
   nat status [--repo PATH] [--task ID] [--json]

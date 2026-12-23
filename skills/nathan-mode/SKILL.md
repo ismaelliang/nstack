@@ -1,17 +1,17 @@
 ---
-name: nat-mode
+name: nathan-mode
 description: >-
-  nat-mode：围绕任务生命周期的 human-agent 工作套件。用户说 /nat-mode、
+  nathan-mode：围绕任务生命周期的 human-agent 工作套件。用户说 /nathan-mode、
   nstack、生命周期、test-as-data、派工、原型/规格/先红后绿、现状简报、
   MarkBrief 时使用。先跑 nat CLI，再按阶段路由到 playbook。不升级已有
   Git Brief 面板。
 ---
 
-# nat-mode
+# nathan-mode
 
 nstack 的入口。nstack 以 pstack 为基底，这个技能是叠加在 pstack 上的任务生命周期层。本文件是伞技能，兄弟技能在 `../<name>/SKILL.md`，playbook 在本目录的 `playbooks/`。
 
-写代码、排查、重构、开 PR 的严谨流程和原则继续走 pstack 的 `poteto-mode` 与 `principle-*`，不要在这里复制一套。nat-mode 只负责任务身份 `(repo, taskId)`、阶段门禁、硬事实、派工、证据和给人看的现状简报。
+写代码、排查、重构、开 PR 的严谨流程和原则继续走 pstack 的 `poteto-mode` 与 `principle-*`，不要在这里复制一套。nathan-mode 只负责任务身份 `(repo, taskId)`、阶段门禁、硬事实、派工、证据和给人看的现状简报。
 
 硬层先于判断：`nat status` / `check` / `evidence` / `lifecycle` / `dim-facts` / `project-facts` 给出 git 事实、项目检查、test-as-data、证据新鲜度和简报指纹。软层只负责路由、派工、写规格和写给人看的 markdown。
 
@@ -95,4 +95,4 @@ nat overview
 
 ## 和 pstack 的关系
 
-nstack 管任务生命周期、硬事实和给人看的现状。pstack 管写代码的严谨度、原则和并行。两边可以叠用：nat-mode 决定阶段和证据，poteto-mode 决定怎么写、怎么验、怎么开 PR。逐项对比见 [docs/pstack-comparison.md](../../docs/pstack-comparison.md)。
+nstack 管任务生命周期、硬事实和给人看的现状。pstack 管写代码的严谨度、原则和并行。两边可以叠用：nathan-mode 决定阶段和证据，poteto-mode 决定怎么写、怎么验、怎么开 PR。逐项对比见 [docs/pstack-comparison.md](../../docs/pstack-comparison.md)。
