@@ -9,7 +9,9 @@ description: >-
 
 # nat-mode
 
-nstack 的入口。形式对齐 pstack 的 poteto-mode：本文件是伞技能，兄弟技能在 `../<name>/SKILL.md`，playbook 在本目录的 `playbooks/`。
+nstack 的入口。nstack 以 pstack 为基底，这个技能是叠加在 pstack 上的任务生命周期层。本文件是伞技能，兄弟技能在 `../<name>/SKILL.md`，playbook 在本目录的 `playbooks/`。
+
+写代码、排查、重构、开 PR 的严谨流程和原则继续走 pstack 的 `poteto-mode` 与 `principle-*`，不要在这里复制一套。nat-mode 只负责任务身份 `(repo, taskId)`、阶段门禁、硬事实、派工、证据和给人看的现状简报。
 
 硬层先于判断：`nat status` / `check` / `evidence` / `lifecycle` / `dim-facts` / `project-facts` 给出 git 事实、项目检查、test-as-data、证据新鲜度和简报指纹。软层只负责路由、派工、写规格和写给人看的 markdown。
 
