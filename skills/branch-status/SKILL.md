@@ -7,28 +7,21 @@ description: Collect local and remote git branch status and write a human markdo
 
 把当前任务 branch 的现状写成给人看的 markdown。人看 MarkBrief，不看逐文件 diff。
 
+## 分析技能（直接用 pstack）
+
+- [why](../why/SKILL.md)：提交和分支推进的理由，引用真实记录
+- [how](../how/SKILL.md)：提交涉及的结构和运行方式
+
 写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
 以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写 branch 简报自己的内容。
 
 面板已经展示分支名、HEAD、提交数、领先/落后等硬事实。简报写 agent 从提交和 diff 里提取出的软事实：这些提交要完成什么、代码意图是什么、和主线是什么关系、本地和 remote 是否一致对人意味着什么。
 
-## Collect
+## 分析
 
-```bash
-git -C <worktree> rev-parse --abbrev-ref HEAD
-git -C <worktree> rev-parse --short HEAD
-git -C <worktree> rev-parse --abbrev-ref --symbolic-full-name @{upstream}
-git -C <worktree> rev-list --left-right --count @{upstream}...HEAD
-git -C <worktree> log --oneline <base>..HEAD
-```
+先按上面 pstack 技能的查法读现场：该任务分支相对基线的提交、diff 和相关 PR/文档。用 `nat dim-facts --dim branch --repo <worktree> --json` 核对硬事实，但硬事实只用来校验现场，不抄进简报。
 
-需要结构化事实时：
-
-```bash
-nat dim-facts --dim branch --repo <worktree> --json
-```
-
-读提交内容和 diff，归纳每个提交做了什么、为什么做、推进到哪。硬事实只用来核对现场，不在简报里重复数字。
+简报只写软事实：这些提交要完成什么、每个提交的代码意图、提交之间的推进顺序、和主线是什么关系、本地和 remote 是否一致对人意味着什么。
 
 ## Write
 

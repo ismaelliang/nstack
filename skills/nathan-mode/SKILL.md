@@ -27,6 +27,7 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's abso
 - 人要强行重写时走 [brief-refresh](playbooks/brief-refresh.md)。
 - 给人汇报现状时，先跑对应 skill，把结果写成 markdown，再用 MarkBrief 展示。硬事实由面板展示，简报里不写文件清单、代码 diff、未提交文件数、提交数、worktree 路径、分支名、PR 状态、hash 这些面板已有的事实。
 - 所有现状简报先遵守共同写法 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语和字数上限；叶节点压成短语说不清时，由 agent 判断是否用 Excalidraw 叶节点示意图，否则继续缩减文字或拆层。
+- 现状简报的分析层直接用 pstack 技能：how（结构和运行）、why（理由和取舍）、recall（最近上下文和现场）、in-your-own-words（目标）、blast-radius（影响范围）。nathan-mode 的五个 status 技能只定义输出契约：文件路径、MarkBrief 结构、指纹和不写硬事实。
 - 已有的 Git Brief「准备 PR / PR 审核」面板继续用，这里不重写。
 
 底层是硬的：文件里的代码、linter、验证截图视频、test runner 和 data、commit、branch、PR，由面板和硬层 CLI 展示。上一层是软的：agent 提取的 markdown 现状总结，写要做什么、代码意图、项目角色、产品和技术框架。最上层是人要看的抽象任务：它在干什么、在整个项目里是什么角色、技术框架是什么、还要裁决什么。
@@ -34,6 +35,7 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Put this file's abso
 ## 现状技能
 
 - 所有现状简报的共同写法（先读）→ [brief-writing](../brief-writing/SKILL.md)
+- 分析用什么：项目/任务/本地现场/分支/PR 分别先按 pstack 的 [how](../how/SKILL.md)、[why](../why/SKILL.md)、[recall](../recall/SKILL.md)、[blast-radius](../blast-radius/SKILL.md) 等方法读现场，再按对应 status 技能写 MarkBrief
 - 项目大目标、产品与技术框架、各部分角色、接下来要定什么 → [project-status](../project-status/SKILL.md)
 - 任务要做什么、代码意图、项目角色、待裁决 → [task-status](../task-status/SKILL.md)
 - 本地改动在做什么、和任务的关系 → [worktree-status](../worktree-status/SKILL.md)

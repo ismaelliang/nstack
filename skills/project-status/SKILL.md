@@ -7,6 +7,13 @@ description: Write a human markdown brief for the current project: its goal, pro
 
 把当前项目的现状写成给人看的 markdown。人看主页面上的 MarkBrief。
 
+## 分析技能（直接用 pstack）
+
+- [how](../how/SKILL.md)：项目结构和产品/技术框架怎么工作
+- [why](../why/SKILL.md)：目标、取舍和决策的理由，引用真实记录
+- [recall](../recall/SKILL.md)：最近的工作上下文和现在走到哪
+- [in-your-own-words](../in-your-own-words/SKILL.md)：用一句话说清项目要解决什么
+
 写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
 以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写项目简报自己的内容。
 
@@ -14,21 +21,11 @@ description: Write a human markdown brief for the current project: its goal, pro
 
 面板已经展示仓库硬事实：未提交文件数、提交数、worktree 和分支情况、PR 情况。这些不要写进简报。项目简报写 agent 从代码、文档、任务和对话里提取出的软事实：项目要做什么、代码意图、各部分在整体里的角色、产品和技术框架层面的东西。
 
-## Collect
+## 分析
 
-先读项目目标，再收集仓库级硬事实，用来核对现场：
+先按上面 pstack 技能的查法读现场：项目目标文件、README/文档、代码结构、任务简报和近期记录。用 `nat project-facts --repo <repo> --json` 核对仓库硬事实，但硬事实只用来校验身份，不抄进简报。
 
-```bash
-nat project-facts --repo <repo> --json
-```
-
-再读：
-
-- 该项目的目标文件：仓库根的 `CHARTER.md`，或 nstack 的 `data/project.md`
-- 各任务的任务简报，用来理解每条线在做什么、为什么做
-- 项目文档和代码结构，用来提炼产品形态、技术框架和关键取舍
-
-硬事实只用来核对身份和现场，不抄进简报。简报写：目标有没有推进、当前停在原型还是规格、做出了哪些产品能力、技术框架怎么分层、各部分是什么角色、设计上还缺什么。
+简报只写软事实：目标有没有推进、停在原型还是规格、做出了哪些产品能力、技术框架怎么分层、各部分是什么角色、设计上还缺什么。
 
 ## Write
 

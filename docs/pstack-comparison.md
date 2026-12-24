@@ -37,6 +37,17 @@ markmap:
   - pstack 有二十多个 `principle-*` 叶子技能
   - nstack 的硬规则写在入口和 playbook 里，另有一条自己的 `principle-no-hardcoding`
 
+## 现状简报复用 pstack 的技能
+
+- 分析层直接用 pstack 的 `how`、`why`、`recall`、`in-your-own-words`、`blast-radius`
+- project-status 用 how / why / recall / in-your-own-words
+- task-status 用 how / why / recall
+- worktree-status 用 how / recall
+- branch-status 用 why / how
+- pr-status 用 why / how / blast-radius
+- nathan-mode 的五个 status 技能只保留输出契约：文件路径、MarkBrief 结构、指纹和不写硬事实
+- brief-writing 只管 MarkBrief 写法和字数
+
 ## Skills
 - nathan-mode 对照 poteto-mode
   - 角色

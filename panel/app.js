@@ -60,11 +60,13 @@ function renderDetail() {
   $('task-meta').textContent = `${task.path} · HEAD ${String(task.head || '').slice(0, 8)}`
   $('pills').innerHTML = [
     `<span class="pill">${task.phase}</span>`,
+    task.mergeApproved ? '<span class="pill ok">已批准合并</span>' : '',
+    task.mergeVia ? `<span class="pill ${task.mergeVia === 'gate' ? 'ok' : 'bad'}" title="合并路径：gate 走批准门禁，bypass 绕过门禁">mergeVia ${task.mergeVia}</span>` : '',
     `<span class="pill ${task.dirty ? 'bad' : 'ok'}">dirty ${task.dirty}</span>`,
     `<span class="pill">verify ${task.verify}</span>`,
     `<span class="pill ${task.evidenceNow === 'Fresh' ? 'ok' : 'bad'}">evidence ${task.evidenceNow || task.evidence}</span>`,
     `<span class="pill">${task.specApproved ? '规格已批准' : '规格未批准'}</span>`,
-  ].join('')
+  ].filter(Boolean).join('')
   $('gates').innerHTML = (task.gates || []).map((gate) =>
     `<button type="button" data-gate="${gate.id}">${gate.id} → ${gate.to}</button>`
   ).join('') || '<span class="muted">当前阶段没有可点的关卡。</span>'

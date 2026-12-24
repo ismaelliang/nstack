@@ -5,7 +5,7 @@
 目标：按人正在看的那一层，更新对应现状简报。
 
 1. 先确认身份：仓库路径和 `taskId`。身份键是 `(repo, taskId)`。
-2. 所有现状简报先遵守共同写法 [brief-writing](../../brief-writing/SKILL.md)：层级、叶节点短语与字数上限；压成短语说不清时由 agent 判断是否用 Excalidraw 叶节点示意图。再按人要看的层选场景 skill：
+2. 分析层直接用 pstack 的 how / why / recall / blast-radius / in-your-own-words 等技能读现场；输出先遵守 [brief-writing](../../brief-writing/SKILL.md)，再按人要看的层选输出契约 skill：
    - 主页面项目现状 → [project-status](../../project-status/SKILL.md)
    - 任务本身 → [task-status](../../task-status/SKILL.md)
    - 本地目录和未提交内容 → [worktree-status](../../worktree-status/SKILL.md)

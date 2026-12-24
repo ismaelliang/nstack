@@ -7,28 +7,21 @@ description: Collect the live local worktree directory status and write a human 
 
 把当前任务 worktree 的本地现状写成给人看的 markdown。人看 MarkBrief，不看文件列表和代码 diff。
 
+## 分析技能（直接用 pstack）
+
+- [how](../how/SKILL.md)：这批改动涉及的结构和运行方式
+- [recall](../recall/SKILL.md)：本地现场、最近做到哪、还剩什么
+
 写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
 以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写 worktree 简报自己的内容。
 
 面板已经展示路径、分支、未提交文件数等硬事实。简报写 agent 从这些改动里提取出的软事实：这批未提交改动想做什么、做到哪一步、和任务是什么关系、会不会让证据过期。
 
-## Collect
+## 分析
 
-在该任务的 worktree 路径上收集事实，不要用别的仓库凑数：
+先按上面 pstack 技能的查法读该任务 worktree 的现场：未提交改动、相关文档和代码。用 `nat dim-facts --dim worktree --repo <worktree> --json` 核对硬事实，但硬事实只用来校验现场，不抄进简报。
 
-```bash
-git -C <worktree> rev-parse --show-toplevel
-git -C <worktree> rev-parse --abbrev-ref HEAD
-git -C <worktree> status --porcelain -uall
-```
-
-需要结构化事实时：
-
-```bash
-nat dim-facts --dim worktree --repo <worktree> --json
-```
-
-读完改动内容，归纳这批改动在做什么、是完整一段还是半成品、属于任务的哪一部分。硬事实只用来核对现场，不在简报里重复数字和路径。
+简报只写软事实：这批未提交改动想做什么、是完整一段还是半成品、属于任务的哪一部分、会不会让证据过期。
 
 ## Write
 

@@ -7,6 +7,12 @@ description: Write a human markdown brief for the abstract task itself: what it 
 
 把抽象的「任务」本身写成给人看的 markdown。人看 MarkBrief。
 
+## 分析技能（直接用 pstack）
+
+- [how](../how/SKILL.md)：这部分代码和运行时怎么工作
+- [why](../why/SKILL.md)：这个任务为什么做、关键取舍从哪来，引用真实记录
+- [recall](../recall/SKILL.md)：最近的工作上下文、做到哪、卡在哪
+
 写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
 以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写任务简报自己的内容。
 
@@ -14,17 +20,11 @@ description: Write a human markdown brief for the abstract task itself: what it 
 
 面板已经展示硬事实：未提交文件数、提交数、worktree 路径和状态、分支、PR 状态、指纹。这些不要写进简报。简报写 agent 从代码、文档、任务和对话里提取出的软事实：要做什么、代码意图、项目角色、产品和技术框架层面的东西。
 
-## Collect
+## 分析
 
-先看任务在项目里的位置，再读三个维度的硬事实，用来核对现场：
+先按上面 pstack 技能的查法读现场：任务标题和生命周期、代码、文档、相关提交和 PR。用 `nat dim-facts --dim worktree|branch|pr --repo <worktree> --json` 核对维度硬事实，但硬事实只用来校验身份，不抄进简报。
 
-```bash
-nat dim-facts --dim worktree --repo <worktree> --json
-nat dim-facts --dim branch --repo <worktree> --json
-nat dim-facts --dim pr --repo <worktree> --json
-```
-
-再读代码、任务标题、任务图和生命周期，提取：要实现的能力、为什么现在做、在项目里的位置、代码层面的做法和取舍、还没定的问题。
+简报只写软事实：要实现的能力、为什么现在做、在项目里的位置、代码层面的做法和取舍、还没定的问题。
 
 ## Write
 

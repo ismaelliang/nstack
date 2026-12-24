@@ -6,7 +6,7 @@ import { runStatus } from '../lib/status.mjs'
 import { runCheck } from '../lib/check.mjs'
 import { evidenceStatus, recordEvidence } from '../lib/evidence.mjs'
 import { runBrief } from '../lib/brief.mjs'
-import { applyGate, loadLifecycle } from '../lib/lifecycle.mjs'
+import { applyGate, loadLifecycle, loadLifecycleLive } from '../lib/lifecycle.mjs'
 import { runDispatch } from '../lib/dispatch.mjs'
 import { runTestdata } from '../lib/testdata.mjs'
 import { runGuard } from '../lib/guard.mjs'
@@ -96,7 +96,7 @@ async function main() {
   const json = Boolean(values.json)
 
   if (cmd === 'status') {
-    const data = runStatus(repo, values.task)
+    const data = await runStatus(repo, values.task)
     print(json ? data : humanStatus(data), json)
     return
   }
@@ -119,17 +119,17 @@ async function main() {
   }
   if (cmd === 'brief') {
     if (!values.task) throw new Error('brief 需要 --task')
-    const data = runBrief(repo, values.task, values.role || 'dev')
+    const data = await runBrief(repo, values.task, values.role || 'dev')
     print(json ? data : data.markdown, json)
     return
   }
   if (cmd === 'lifecycle') {
-    print(loadLifecycle(repo), json || true)
+    print(await loadLifecycleLive(repo), json || true)
     return
   }
   if (cmd === 'gate') {
     if (!values.task || !values.action) throw new Error('gate 需要 --task 和 --action')
-    print(applyGate(repo, values.task, values.action, values.role || 'human', values.reason || ''), json || true)
+    print(await applyGate(repo, values.task, values.action, values.role || 'human', values.reason || ''), json || true)
     return
   }
   if (cmd === 'dispatch') {
