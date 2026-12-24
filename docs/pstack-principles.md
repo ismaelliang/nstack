@@ -245,5 +245,6 @@ markmap:
 
 ## 和 nstack 的关系
 - nstack 现在引用这些原则，不另写一套
+- nstack 另有一条自己的原则 `principle-no-hardcoding`：原型也不写死，按真实来源和真实流程走通
 - 真正改代码时，可以叠 `/poteto-mode`
 - 给人看现状时，仍走 nstack 的 status 技能和 MarkBrief

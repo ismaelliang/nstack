@@ -1,31 +1,35 @@
 ---
 name: task-status
-description: Write a human markdown brief for the abstract task itself: what it is doing, its role in the project, and current status. Use when reporting task status or when the task drawer Task tab needs an updated MarkBrief.
+description: Write a human markdown brief for the abstract task itself: what it is trying to do, its code intent, its role in the project, and what needs a decision. Use when reporting task status or when the task drawer Task tab needs an updated MarkBrief.
 ---
 
 # Task status
 
 把抽象的「任务」本身写成给人看的 markdown。人看 MarkBrief。
 
-这份简报回答三件事：这个任务在干什么，它在整个项目上下文里是什么角色，现在停在哪。
+## 分析技能（直接用 pstack）
 
-硬层事实仍是文件、检查、验证证据、commit、branch、PR。那些细节分别写进 worktree、branch、PR 简报。任务简报只引用它们，不展开文件清单和代码 diff。
+- [how](../how/SKILL.md)：这部分代码和运行时怎么工作
+- [why](../why/SKILL.md)：这个任务为什么做、关键取舍从哪来，引用真实记录
+- [recall](../recall/SKILL.md)：最近的工作上下文、做到哪、卡在哪
 
-## Collect
+写法先遵守共同原则 [brief-writing](../brief-writing/SKILL.md)：层级、叶节点短语、字数上限，
+以及叶节点压不下时由 agent 判断是否用 Excalidraw 小图。本 skill 只写任务简报自己的内容。
 
-先看任务在项目里的位置，再读三个维度的硬事实：
+这份简报回答三件事：这个任务要做什么，它在整个项目里是什么角色，实现意图和技术框架是什么。
 
-```bash
-/home/lyc/nstack/bin/nat dim-facts --dim worktree --repo <worktree> --json
-/home/lyc/nstack/bin/nat dim-facts --dim branch --repo <worktree> --json
-/home/lyc/nstack/bin/nat dim-facts --dim pr --repo <worktree> --json
-```
+面板已经展示硬事实：未提交文件数、提交数、worktree 路径和状态、分支、PR 状态、指纹。这些不要写进简报。简报写 agent 从代码、文档、任务和对话里提取出的软事实：要做什么、代码意图、项目角色、产品和技术框架层面的东西。
 
-再读任务图和生命周期：任务标题、nat 阶段、git 阶段、PR 号。
+## 分析
+
+先按上面 pstack 技能的查法读现场：任务标题和生命周期、代码、文档、相关提交和 PR。用 `nat dim-facts --dim worktree|branch|pr --repo <worktree> --json` 核对维度硬事实，但硬事实只用来校验身份，不抄进简报。
+
+简报只写软事实：要实现的能力、为什么现在做、在项目里的位置、代码层面的做法和取舍、还没定的问题。
 
 ## Write
 
 写到 `task-window/briefs/dims/<repo>/<taskId>.task.md`。身份键是 `(repo, taskId)`。
+示意图放到同目录的 `assets/` 下，名称为 `assets/<taskId>-<主题>.png`，在简报里用相对路径引用。
 
 ```markdown
 ---
@@ -37,41 +41,45 @@ markmap:
 
 # 任务名
 
-## 这个任务在干什么
-- 这个任务在干什么
-- 现在要裁决什么
+- 一句话：这个任务在做什么
+
+## 要做什么
+- 这个任务想达成什么
+- 为什么现在做
 
 ## 在项目里的角色
-- 它属于哪条产品线或哪次原型
-- 任务图上怎么识别它
-- 和更早任务、其他仓库的关系
+- 属于哪条产品线或哪次原型
+- 和上下游任务、其他仓库是什么关系
 
-## 三层怎么看
-- 硬层有哪些已经存在的东西
-- 软层有哪几份 markdown 简报
-- 人在详情页先看哪一张 MarkBrief
+## 代码意图与技术框架
+- 实现上打算怎么做、为什么这么做
+- 关键取舍和约束，落在哪个模块或层
+- 现在做到哪一层设计（原型 / 规格 / 实现）
 
-## 现状
-- nat 阶段
-- git / PR 阶段
-- 已提交的工作和还在 worktree 里的工作分别是什么
-
-## 下一步
-- 人现在要看什么、确认什么
+## 还要裁决
+- 设计上还没定、需要人拍板的问题
 ```
 
-MarkBrief 导图主要显示标题和列表。给人看的事实写成列表项。
+任务简报的写法：
+
+- 每节最多 3 条，每条只放一个事实，写成短语
+- 写意图、角色和框架，不写文件清单、diff、代码片段
+- 任务图上的名字是「未提交的本地改动 · N 个文件」这类自动计数时，从当前改动和文档归纳出具体任务名，不要照抄占位名
+- 不写「三层怎么看」这类工具说明，也不写「先看这份简报再看哪几份」这类阅读指引
+- 关系比文字更短、更清楚时，按 [brief-writing](../brief-writing/SKILL.md) 画 1–2 张透明背景叶节点示意图
 
 写完后盖上当前事实指纹：
 
 ```bash
-/home/lyc/nstack/bin/nat brief-stamp --task <taskId> --dim task --repo <worktree>
+nat brief-stamp --task <taskId> --dim task --repo <worktree>
 ```
 
 打开详情只读这份旧稿。指纹对不上就标过期，不要在打开时重写。
 
 ## Do not
 
+- 不要复述面板上的硬事实：未提交文件数、提交数、worktree 路径、分支名、HEAD、PR 编号和状态、指纹
 - 不要把文件列表、diff、代码贴进任务简报
-- 不要用 worktree、branch、PR 的细节代替「这个任务在干什么」
+- 不要把「三层怎么看」或阅读步骤写成任务内容
 - 不要把未确认的原型写成已经进入规格或可合并
+- 不要写空泛套话或写死模板，内容必须来自当前 worktree 的真实改动和代码

@@ -15,12 +15,12 @@ markmap:
 ## 总览
 - 入口
   - pstack 用 `/poteto-mode`
-  - nstack 用 `/nat-mode`
+  - nstack 用 `/nathan-mode`
 - 兄弟技能
   - 两边都放在 `../<name>/SKILL.md`
 - playbook
   - pstack 放在 `poteto-mode/playbooks/`
-  - nstack 放在 `nat-mode/playbooks/`
+  - nstack 放在 `nathan-mode/playbooks/`
 - 硬层
   - pstack 靠验证技能、control-ui/cli、CI、PR watcher
   - nstack 靠 `nat` CLI、test-as-data、证据绑定 commit、简报指纹
@@ -35,27 +35,38 @@ markmap:
   - nstack 还没有对等的 setup 技能
 - 原则库
   - pstack 有二十多个 `principle-*` 叶子技能
-  - nstack 的硬规则写在入口和 playbook 里
+  - nstack 的硬规则写在入口和 playbook 里，另有一条自己的 `principle-no-hardcoding`
+
+## 现状简报复用 pstack 的技能
+
+- 分析层直接用 pstack 的 `how`、`why`、`recall`、`in-your-own-words`、`blast-radius`
+- project-status 用 how / why / recall / in-your-own-words
+- task-status 用 how / why / recall
+- worktree-status 用 how / recall
+- branch-status 用 why / how
+- pr-status 用 why / how / blast-radius
+- nathan-mode 的五个 status 技能只保留输出契约：文件路径、MarkBrief 结构、指纹和不写硬事实
+- brief-writing 只管 MarkBrief 写法和字数
 
 ## Skills
-- nat-mode 对照 poteto-mode
+- nathan-mode 对照 poteto-mode
   - 角色
     - poteto-mode 是写代码时的工作风格入口
-    - nat-mode 是任务生命周期入口
+    - nathan-mode 是任务生命周期入口
   - 每次先做什么
     - poteto-mode 复述目标、点名用到的原则
-    - nat-mode 先跑 `nat status` / `lifecycle` / `overview`
+    - nathan-mode 先跑 `nat status` / `lifecycle` / `overview`
   - 路由依据
     - poteto-mode 按任务类型：调查、修 bug、做功能、开 PR
-    - nat-mode 按任务阶段：原型、规格、先红、实现、开 PR
+    - nathan-mode 按任务阶段：原型、规格、先红、实现、开 PR
   - 子代理
     - poteto-mode 强制 `poteto-agent`，按角色选模型
-    - nat-mode 用 `nat dispatch`，按 lead/dev/verifier/reviewer 派工
+    - nathan-mode 用 `nat dispatch`，按 lead/dev/verifier/reviewer 派工
   - 停在哪
     - poteto-mode 在不可逆操作前暂停
-    - nat-mode 在人确认原型、批准规格、合并前暂停
+    - nathan-mode 在人确认原型、批准规格、合并前暂停
   - 缺口
-    - nat-mode 还没有原则点名、模型预算、unslop 回复约束
+    - nathan-mode 还没有原则点名、模型预算、unslop 回复约束
     - 这些继续直接用 pstack
 - project-status 对照 show-me-your-work / ketchup
   - pstack 没有项目大目标、当前、最近、下一步的现状技能
@@ -254,7 +265,7 @@ markmap:
   - 尚未清理
 
 ## 怎么叠用
-- 人从任务图或 `/nat-mode` 进来
+- 人从任务图或 `/nathan-mode` 进来
   - 先走 nstack，确认阶段、身份、证据、简报
 - 真正改代码
   - 可叠 `/poteto-mode`，用它的原则、验证和 PR 写法
